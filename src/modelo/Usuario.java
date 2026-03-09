@@ -11,4 +11,7 @@ public class Usuario {
         this.passwordHash = passwordHash;
     }
 
+    public String getEmail(){ return email;}
+    public String getPasswordHash(){ return passwordHash;}
+
 }
