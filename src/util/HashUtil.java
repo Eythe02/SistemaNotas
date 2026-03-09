@@ -18,5 +18,7 @@ public class HashUtil {
        }
    }
 
-   
+   public static String limpiarEmail(String email) {
+       return email.replace("@", "_").replace(".", "_");
+   }
 }
