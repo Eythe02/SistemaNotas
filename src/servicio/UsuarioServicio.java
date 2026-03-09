@@ -19,11 +19,13 @@ public class UsuarioServicio {
         this.usuariosFolder = usuariosFolder;
     }
 
+    // Método para registrar un nuevo usuario
     public boolean registrar(String email, String pass) {
         if (email.isEmpty() || pass.isEmpty()) {
             System.out.println("Campos obligatorios");
             return false;
         }
+
         try {
             if (!Files.exists(usuariosFile)) Files.createFile(usuariosFile);
 
@@ -36,7 +38,9 @@ public class UsuarioServicio {
             }
 
             String hashPass = HashUtil.hash(pass);
-            Files.write(usuariosFile, Collections.singletonList(email + ";" + hashPass), StandardOpenOption.APPEND);
+            Files.write(usuariosFile,
+                        Collections.singletonList(email + ";" + hashPass),
+                        StandardOpenOption.APPEND);
 
             Path carpeta = usuariosFolder.resolve(HashUtil.limpiarEmail(email));
             Files.createDirectories(carpeta);
@@ -51,7 +55,26 @@ public class UsuarioServicio {
             return false;
         }
     }
+
+    // Método para hacer login de un usuario existente
+    public boolean login(String email, String pass) {
+        try {
+            if (!Files.exists(usuariosFile)) return false;
+
+            String hashPass = HashUtil.hash(pass);
+            List<String> lista = Files.readAllLines(usuariosFile);
+            for (String u : lista) {
+                String[] p = u.split(";");
+                if (p[0].equals(email) && p[1].equals(hashPass)) {
+                    return true;
+                }
+            }
+            return false;
+
+        } catch (IOException e) {
+            System.out.println("Error en login");
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
-   
-
-
